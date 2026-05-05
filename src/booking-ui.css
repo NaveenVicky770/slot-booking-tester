@@ -1,0 +1,297 @@
+/* Dark theme colors and layout for the Slot Booking UI */
+.sb-theme {
+  --sb-bg: transparent;
+  --sb-card-bg: var(--surface);
+  --sb-text: var(--text);
+  --sb-text-secondary: var(--text-muted);
+  --sb-text-muted: var(--text-dim);
+  --sb-border: var(--border);
+  --sb-border-focus: var(--accent);
+  --sb-accent: var(--accent);
+  --sb-success: var(--success);
+  --sb-success-bg: rgba(16, 185, 129, 0.1);
+  --sb-warning: var(--warning);
+  --sb-warning-bg: rgba(245, 158, 11, 0.15);
+  --sb-full: var(--surface2);
+  
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  border-radius: 12px;
+}
+
+.sb-page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+}
+
+.sb-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.sb-left-col {
+  width: 320px;
+  flex-shrink: 0;
+  background: var(--sb-card-bg);
+  border: 1px solid var(--sb-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+.sb-right-col {
+  flex: 1;
+  background: var(--sb-card-bg);
+  border: 1px solid var(--sb-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+/* ── Calendar Redesign ── */
+.sb-cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.sb-cal-year-selector {
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--sb-text);
+  cursor: pointer;
+}
+.sb-cal-nav {
+  display: flex;
+  gap: 16px;
+  color: var(--sb-text-secondary);
+}
+.sb-cal-nav button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  color: inherit;
+}
+.sb-cal-nav button:hover {
+  color: var(--sb-text);
+}
+
+.sb-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px 0;
+}
+.sb-cal-day-label {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sb-text-secondary);
+  margin-bottom: 16px;
+}
+.sb-cal-month-abbr {
+  grid-column: 1 / 8;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sb-text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.sb-cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sb-text-secondary);
+  cursor: pointer;
+  border-radius: 50%;
+  margin: 0 auto;
+  width: 32px;
+  height: 32px;
+}
+.sb-cal-day:hover:not(.empty) {
+  background: var(--surface2);
+}
+.sb-cal-day.expired {
+  color: var(--sb-text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.sb-cal-day.selected {
+  background: var(--sb-accent);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 14px rgba(99,102,241,0.45);
+}
+.sb-cal-day-number {
+  line-height: 1;
+}
+.sb-cal-day-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+.sb-cal-day-dot.available {
+  background: var(--sb-success);
+}
+.sb-cal-day-dot.unavailable {
+  background: #ef4444;
+}
+.sb-cal-day.expired .sb-cal-day-dot {
+  background: var(--sb-text-muted);
+}
+.sb-cal-day.selected .sb-cal-day-dot {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.sb-cal-footer {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--sb-text-secondary);
+  font-weight: 500;
+}
+
+/* ── Slots Redesign ── */
+.sb-slots-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.sb-slots-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.sb-slots-date {
+  font-size: 14px;
+  color: var(--sb-text-secondary);
+}
+
+.sb-legend {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--sb-text);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--sb-border);
+}
+.sb-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-legend-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+.sb-legend-avail { background: var(--sb-success-bg); border-color: var(--sb-success); }
+.sb-legend-limited { background: var(--sb-warning-bg); border-color: var(--sb-warning); }
+.sb-legend-full { background: var(--sb-full); border-color: var(--sb-border); }
+
+.sb-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.sb-slot-card {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--sb-border);
+  background: var(--surface2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sb-slot-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--sb-border);
+  background: var(--surface);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sb-text-muted);
+  margin-bottom: 12px;
+}
+
+.sb-slot-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--sb-text-muted);
+  margin-bottom: 8px;
+}
+.sb-slot-card.available {
+  background: var(--sb-success-bg);
+  border-color: var(--sb-success);
+}
+.sb-slot-card.available .sb-slot-avail-text,
+.sb-slot-card.available .sb-slot-row {
+  color: var(--sb-success);
+}
+.sb-slot-card.available .sb-slot-pill {
+  color: var(--sb-success);
+  border-color: var(--sb-success);
+}
+
+.sb-slot-card.limited {
+  background: var(--sb-warning-bg);
+  border-color: var(--sb-warning);
+}
+.sb-slot-card.limited .sb-slot-avail-text,
+.sb-slot-card.limited .sb-slot-row {
+  color: var(--sb-warning);
+}
+.sb-slot-card.limited .sb-slot-pill {
+  color: var(--sb-warning);
+  border-color: var(--sb-warning);
+}
+
+.sb-slot-card.selected {
+  outline: 2px solid rgba(255,255,255,0.8);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px rgba(255,255,255,0.1);
+}
+
+.sb-slot-card.full {
+  opacity: 0.6;
+}
+.sb-slot-card.full .sb-slot-pill,
+.sb-slot-card.full .sb-slot-row,
+.sb-slot-card.full .sb-slot-avail-text {
+  color: var(--sb-text-muted);
+}
+.sb-slot-card.expired {
+  background: var(--surface2);
+  border-color: var(--sb-border);
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.sb-slot-card.expired .sb-slot-pill,
+.sb-slot-card.expired .sb-slot-row,
+.sb-slot-card.expired .sb-slot-avail-text {
+  color: var(--sb-text-muted);
+}
+
+.sb-slot-avail-text {
+  font-weight: 500;
+}
